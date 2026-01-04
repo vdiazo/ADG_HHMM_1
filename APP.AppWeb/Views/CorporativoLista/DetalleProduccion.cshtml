@@ -1,0 +1,731 @@
+﻿@model APP.AppWeb.Models.Corporativo.CorporativoDetalleViewModel
+@{
+
+    ViewData["Title"] = "Detalle";
+    string origenArchivo = APP.AppDomain.Utils.AppConstantHelper.ORIGEN_ARCHIVO_CORPORATIVO;
+
+
+
+}
+
+@section Styles {
+
+    <link href="~/vendor/plugins/dropzone/min/dropzone.min.css" rel="stylesheet" />
+
+    <!-- DataTables CSS -->
+    <link href="~/vendor/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+
+    <style>
+        .dataTables_paginate {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px; /* Para darle espacio al paginador */
+        }
+
+        /* Centra el paginador */
+        .dt-paging {
+            text-align: center !important;
+            float: none !important;
+            margin-top: 1em;
+        }
+
+        .dropzone {
+            border: 1px solid #ccc !important; /* Borde más delgado */
+            border-radius: 4px !important; /* Esquinas redondeadas como el input */
+            background-color: #fff;
+            min-height: 100px;
+            padding: 10px;
+            box-shadow: none;
+            font-size: 14px;
+        }
+
+            .dropzone.dz-started .dz-message {
+                display: block;
+            }
+
+            .dropzone .dz-message {
+                color: #666;
+                text-align: center;
+                font-style: italic;
+            }
+
+
+        #viewpdf {
+            width: 100%;
+            height: 600px;
+            border: 1px solid rgba(0,0,0,.2);
+        }
+
+        .borderless td, .borderless th {
+            border: none;
+        }
+
+    </style>
+
+}
+
+
+<div class="content-wrapper">
+
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h1 class="m-0 titulo-formulario">Producción: 20251106  |  Razón Social: BIOMEDICAL SERVICE EIRL</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Produccion","CorporativoLista")" class="btn btn-secondary py-1">Cerrar</a></li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Corporativo</li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("Produccion", "CorporativoLista")">Producción</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Detalle</li>
+                </ol>
+            </nav>
+            <div class="row">
+                <div class="col-sm-6">
+                    <label class="my-0 py-0">
+                        Ver Video Tutorial
+                        <button type="button" class="btn btn-link p-0 ml-2"
+                                data-toggle="modal"
+                                data-target="#verVideoModal"
+                                data-videourl="/archivos/manuales/SGD_MUS_ModuloSGD_Corporativo.mp4"
+                                title="Ver tutorial en video">
+                            <i class="fas fa-video fa-lg text-primary"></i>
+                        </button>
+                    </label>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </div>
+
+    <div class="content">
+
+        <div class="container-fluid">
+
+            <form asp-controller="CorporativoDetalle" asp-action="Actualizar" method="post" id="frmFactura">
+
+                <div class="card card-secondary card-outline">
+                    <div class="card-header">
+                        Datos de Producción
+                    </div>
+
+                    <div class="card-body">
+
+
+                        <div class="row mt-1">
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Producción</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="20251006" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Tipo de Producción</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="Servicio de Laboratorio" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Periodo</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="05/11/2025" disabled />
+                            </div>
+                            <div class="col-lg-4 col-md-4 col-sm-12">
+                                <label class="adg-label">Descripción</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="1ERA QUINCENA" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Fecha de Creación</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="05/11/2025 10:15 am" disabled />
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Tipo de Médico</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="Facturación Laborable" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Rubro</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="Todos" disabled />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+
+
+            <form asp-controller="CorporativoDetalle" asp-action="Actualizar" method="post" id="frmFactura">
+
+                <div class="card card-secondary card-outline">
+                    <div class="card-header">
+                        Datos de la Compañia Médica
+                    </div>
+
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <label class="adg-label">Código</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="1320" disabled />
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="adg-label">Razón Social</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="BIOMEDICAL SERVICE EIRL" disabled />
+                            </div>
+                            <div class="col-sm-2">
+                                <label class="adg-label">RUC</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="20125625150" disabled />
+                            </div>
+                            <div class="col-sm-2">
+                                <label class="adg-label">Tipo Proveedor</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="Cía Médica" disabled />
+                            </div>
+                            <div class="col-sm-2">
+                                <label class="adg-label ">Estado del Proceso</label>
+                                @if (ViewBag.Id == "1")
+                                {
+                                    <input type="text" class="form-control bg-gradient-info" id="txtNumeroComprobante" readonly value="Pendiente de Factura" disabled />
+                                }
+                                @if (ViewBag.Id == "2")
+                                {
+                                    <input type="text" class="form-control bg-gradient-info" id="txtNumeroComprobante" readonly value="Factura Enviada" disabled />
+                                }
+                                @if (ViewBag.Id == "3")
+                                {
+                                    <input type="text" class="form-control bg-gradient-info" id="txtNumeroComprobante" readonly value="Factura Aceptada" disabled />
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Total Consumo(S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="6000.00" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Total Descuento (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="1000.00" disabled />
+                            </div>
+
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Sub Total (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="5000.00" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">IGV (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="900.00" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Imp. Renta (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="--" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Total (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="5900.00" disabled />
+                            </div>
+
+
+
+                        </div>
+
+                        <hr />
+                        <div class="row">
+                            <div class="col-6">
+                                <span class="">Cuenta de Pago</span>
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label class="adg-label">Banco</label>
+                                        <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="Banco de Credito BCP" disabled />
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label class="adg-label">N° de Cuenta</label>
+                                        <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="10000-00-1320-112" disabled />
+                                    </div>
+
+                                    <div class="col-sm-4">
+                                        <label class="adg-label">N° de Cuenta Interbancaria</label>
+                                        <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="1000000-00001320-00112" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <span>Cuenta de Detracción</span>
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label class="adg-label">Banco</label>
+                                        <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="Banco de la Nación" disabled />
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label class="adg-label">N° de Cuenta</label>
+                                        <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="10000-00-1320-112" disabled />
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+ 
+
+                    </div>
+ 
+
+                </div>
+
+
+            </form>
+
+
+            <form asp-controller="CorporativoDetalle" asp-action="Actualizar" method="post" id="frmFactura">
+
+                <div class="card card-secondary card-outline">
+                    <div class="card-header">
+                        Datos de Factura
+                    </div>
+
+                    <div class="card-body">
+
+
+                        @if (ViewBag.Id == "1")
+                        {
+                            <table class="table table-sm table-bordered">
+                                <thead class="bg-secondary">
+                                    <tr class="text-center">
+                                        <th width="30px">#</th>
+                                        <th>N° de Factura</th>
+                                        <th>Archivo PDF</th>
+                                        <th>Archivo XML</th>
+                                        <th>Archivo CDR</th>
+                                        <th>Registrado Por</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblListaArchivos">
+
+
+                                </tbody>
+                            </table>
+
+
+                        }
+
+
+                        @if (ViewBag.Id == "2" || ViewBag.Id == "3")
+                        {
+                            <table class="table table-sm table-bordered">
+                                <thead class="bg-secondary">
+                                    <tr class="text-center">
+                                        <th width="30px">#</th>
+                                        <th>N° de Factura</th>
+                                        <th>Archivo PDF</th>
+                                        <th>Archivo XML</th>
+                                        <th>Archivo CDR</th>
+                                        <th>Registrado Por</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblListaArchivos">
+                                    <tr>
+                                        <td class="text-center">
+                                            1
+                                        </td>
+                                        <td>F102-00120</td>
+                                        <td>
+                                            <a class="btn btn-secondary btn-sm verPDF"
+                                               title="Ver archivo"
+                                               data-toggle="modal"
+                                               data-target="#verPDFModal"
+                                               data-id="Factura.pdf"
+                                               href=''>
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a class="btn btn-secondary btn-sm" title="Descargar archivo"
+                                               href=''>
+                                                <i class="fas fa-download"></i>
+                                            </a>
+                                            <span>F102-0000120.pdf</span>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-secondary btn-sm" title="Descargar archivo"
+                                               href=''>
+                                                <i class="fas fa-download"></i>
+                                            </a>
+                                            <span>F102-0000120.xml</span>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-secondary btn-sm" title="Descargar archivo"
+                                               href=''>
+                                                <i class="fas fa-download"></i>
+                                            </a>
+                                            <span>F102-0000120.cdr</span>
+                                        </td>
+                                        <td>
+                                            Juan Perez
+                                        </td>
+                                        <td>
+                                            15/11/2025 10:26 am
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+
+
+                        }
+
+
+                    </div>
+
+                    <div class="card-footer">
+                        @if (ViewBag.Id == "1")
+                        {
+                            <button type="button"
+                                    class="btn btn-morado"
+                                    data-toggle="modal"
+                                    data-target="#solicitarFacturaModal"
+                                    id="btnCerrarExpediente"
+                                    name="btnCerrarExpediente">
+                                Solicitar Factura
+                            </button>
+
+
+                        }
+
+                        @if (ViewBag.Id == "2")
+                        {
+                            <button type="button"
+                                    class="btn btn-danger"
+                                    data-toggle="modal"
+                                    data-target="#rechazarFacturaModal">
+                                Rechazar Factura
+                            </button>
+                            <button type="button"
+                                    class="btn bg-gradient-success border-success ml-1"
+                                    id="btnCerrarExpediente"
+                                    name="btnCerrarExpediente">
+                                Aceptar y Enviar a HHMM
+                            </button>
+                        }
+
+                        @if (ViewBag.Id == "3")
+                        {
+
+
+                        }
+
+                    </div>
+
+                </div>
+
+            </form>
+
+            <!-- Bitacora -->
+            <div class="card card-secondary card-outline">
+                <div class="card-header">
+                    Bitacora
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm table-bordered mt-1">
+                        <thead class="bg-secondary">
+                            <tr class="text-center">
+                                <th>#</th>
+                                <th>Acción</th>
+                                <th>De</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tblListaArchivos">
+                            <tr>
+                                <td class="text-center">1</td>
+                                <td>
+                                    Se solicito Factura
+                                </td>
+                                <td>
+                                    Juan Perez 
+                                </td>
+                                <td>
+                                    15/11/2005 11:15 am
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">2</td>
+                                <td>
+                                    Registro de Factura F102-00120
+                                </td>
+                                <td>
+                                    Luis Flores
+                                </td>
+                                <td>
+                                    15/11/2005 11:15 am
+                                </td>
+                            </tr>
+
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<div class="modal fade" data-backdrop="static" id="solicitarFacturaModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content custom-modal-width">
+
+
+            <form method="post" asp-action="EnviarSede">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Solicitar Factura
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="alert alert-default-info" role="alert">
+                        Esta acción notificará a las Compañía Médica para que procedan con el registro del comprobante de pago correspondiente, ya sea Factura o Recibo por Honorarios (RHE).
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="col-form-label-sm mb-0">Comprobante </label>
+                            <input class="form-control" type="text" name="name" value="F102-00120" readonly />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Razón Social</label>
+                            <input class="form-control" type="text" value="BIOMEDICAL SERVICE EIRL" readonly />
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Comentarios</label>
+                            <textarea class="form-control" placeholder="" rows="2" maxlength="300"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit" class="btn btn-morado" id="btnEnviarSedeModal">
+                        Solicitar Factura
+                    </button>
+
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" data-backdrop="static" id="rechazarFacturaModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content custom-modal-width">
+
+
+            <form method="post" asp-action="EnviarSede">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Rechazar Factura
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+                        @*                         <div class="col-6">
+                            <label class="col-form-label-sm mb-0">Tipo </label>
+                            <select asp-for="TipoComprobanteModal"
+                                    class="form-control" disabled>
+                                <option value="">- Seleccione -</option>
+                            </select>
+                        </div> *@
+                        <div class="col-6">
+                            <label class="col-form-label-sm mb-0">Comprobante </label>
+                            <input class="form-control" type="text" name="name" value="F102-00120" readonly />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Razón Social</label>
+                            <input class="form-control" type="text" value="BIOMEDICAL SERVICE EIRL" readonly />
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Comentarios</label>
+                            <textarea class="form-control" asp-for="ComentariosModel" placeholder="" rows="2" maxlength="300"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit" class="btn btn-danger" id="btnEnviarSedeModal">
+                        Rechazar Factura
+                    </button>
+
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+
+                </div>
+
+                <input type="hidden" id="GuidRegistroModal" , name="GuidRegistroModal" value="@Model.GuidRegistroModal" />
+
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="verPDFModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Ver Factura</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div id="viewpdf"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="verVideoModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Ver Video</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <video id="videoVisor" width="100%" height="auto" controls>
+                    <source id="videoSource" src="" type="video/mp4" />
+                    Tu navegador no soporta reproducción de video.
+                </video>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@Html.AntiForgeryToken()
+
+<input type="hidden" value="@TempData["APP_RESPONSE"]" id="app-response" />
+<input type="hidden" value="@TempData["APP_MESSAGE"]" id="app-message" />
+<input type="hidden" id="AppDomainUrl" name="AppDomainUrl" value="@ViewBag.AppDomainUrl" />
+<input type="hidden" id="AppRutaManuales" name="AppRutaManuales" value="@Url.Action("manuales", "archivos")" />
+
+
+@section scripts {
+
+    <script src="~/js/pdfobject.min.js"></script>
+    <script src="~/vendor/plugins/dropzone/min/dropzone.min.js"></script>
+
+    <!-- DataTables  & Plugins -->
+    <script src="~/vendor/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/vendor/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+
+        $('.verPDF').on('click', function () {
+            var id = $(this).data('id');
+            var appDomainUrl = $("#AppDomainUrl").val();
+            var appRutaManuales = $("#AppRutaManuales").val();
+            console.log("appRutaManuales",appRutaManuales);
+
+            // Asegúrate que no termina en "/" doble
+            if (appRutaManuales.endsWith("/")) {
+                appRutaManuales = appRutaManuales.slice(0, -1);
+            }
+
+            var ruta = appDomainUrl + appRutaManuales + "/" + id;
+
+            var viewer = $('#viewpdf');
+            PDFObject.embed(ruta, viewer);
+        });
+
+
+        $('#verVideoModal').on('show.bs.modal', function (event) {
+          var button = $(event.relatedTarget);
+          var videoUrl = button.data('videourl');
+          var modal = $(this);
+          var video = modal.find('#videoVisor');
+          var source = modal.find('#videoSource');
+
+          source.attr('src', videoUrl);
+          video[0].load();
+          video[0].play();
+        });
+
+        $('#verVideoModal').on('hidden.bs.modal', function () {
+          var video = document.getElementById("videoVisor");
+          video.pause();
+          video.currentTime = 0;
+        });
+    </script>
+
+    <script type="text/javascript">
+        //---
+        $(document).ready(function () {
+
+
+        });
+
+
+
+    </script>
+
+}
+
+
+
+

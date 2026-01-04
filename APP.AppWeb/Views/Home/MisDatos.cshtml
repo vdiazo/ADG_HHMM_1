@@ -1,0 +1,286 @@
+﻿@model APP.AppWeb.Models.UsuarioView
+@{
+    ViewData["Title"] = "MisDatos";
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h4 class="m-0 titulo-formulario">Mis Datos</h4>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item">
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+
+                    <form asp-controller="Home" asp-action="ActualizarDatos" method="post">
+
+                        <div class="card adg-card card-outline">
+
+                            <div class="card-header">
+                                <h3 class="card-title">Datos de Usuario</h3>
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="form-group row">
+                                    <label class="col-sm-1 col-form-label">Usuario</label>
+                                    <div class="col-sm-2">
+                                        <input type="text"
+                                               asp-for="Usuario.Login" class="form-control form-control-sm" maxlength="100" readonly />
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-1 col-form-label">Nombre</label>
+                                    <div class="col-sm-4">
+                                        <input type="text"
+                                               asp-for="Usuario.Nombre" class="form-control form-control-sm" maxlength="100" />
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-sm-1 col-form-label">Email</label>
+                                    <div class="col-sm-4">
+                                        <input type="text"
+                                               asp-for="Usuario.Email" class="form-control form-control-sm" maxlength="100" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-sm-1 col-form-label">Telefono</label>
+                                    <div class="col-sm-2">
+                                        <input type="text"
+                                               asp-for="Usuario.Telefono1" class="form-control form-control-sm" maxlength="20" />
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-1 col-form-label">Telefono 2</label>
+                                    <div class="col-sm-2">
+                                        <input type="text"
+                                               asp-for="Usuario.Telefono2" class="form-control form-control-sm" maxlength="20" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <button type="submit" id="btnGrabar" class="btn btn-primary">Grabar</button>
+                            </div>
+
+                        </div>
+
+                        <input type="hidden" asp-for="Usuario.IdSede" />
+
+                    </form>
+
+
+                    <form asp-controller="Home" asp-action="CambiarContrasena" method="post">
+
+                        <div class="card adg-card card-outline">
+
+                            <div class="card-header">
+                                <h3 class="card-title">Cambiar Contraseña</h3>
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label">Nueva Contraseña</label>
+                                    <div class="col-sm-2">
+                                        <div class="input-group mb-0">
+                                        <input type="password" asp-for="UsuarioCambiarContrasena.Password" class="form-control form-control-sm" 
+                                        required value="" maxlength="20" />
+                                            <div class="input-group-append">
+                                                <span class="input-group-text" onclick="f_password_show_hide();">
+                                                    <i class="fas fa-eye" id="show_eye"></i>
+                                                    <i class="fas fa-eye-slash d-none" id="hide_eye"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label">Repetir Nueva Contraseña</label>
+                                    <div class="col-sm-2">
+
+                                        <div class="input-group mb-0">
+                                        <input type="password" asp-for="UsuarioCambiarContrasena.RepetirPassword" class="form-control form-control-sm" required value="" maxlength="20" />
+                                            <div class="input-group-append">
+                                                <span class="input-group-text" onclick="f_repetir_password_show_hide();">
+                                                    <i class="fas fa-eye" id="show_eye_rep"></i>
+                                                    <i class="fas fa-eye-slash d-none" id="hide_eye_rep"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <input type="hidden" asp-for="UsuarioCambiarContrasena.IdUsuario" />
+
+                            </div>
+
+                            <div class="card-footer">
+                                <button type="submit" id="btnGrabarPassword" class="btn btn-primary">Grabar</button>
+                            </div>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- /.content-wrapper -->
+
+<input type="hidden" value="@TempData["APP_RESPONSE"]" id="app-response" />
+<input type="hidden" value="@TempData["APP_MESSAGE"]" id="app-message" />
+
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var app_response = $("#app-response").val();
+            var app_message = $("#app-message").val();
+
+            if (app_response == "S") {
+                f_alert("s", "", app_message);
+            }
+            else {
+
+                if (app_response == "E" || app_response == "W") {
+
+                    Swal.fire({
+                        title: '<div style="font-size:1rem">Error</div>',
+                        html: '<div style="font-size:1rem">' + app_message + '</div>',
+                        icon: app_response == "E" ? "error" : "warning",
+                        confirmButtonColor: '#007bff',
+                        confirmButtonText: 'Ok',
+                        customClass: {
+                            confirmButton: 'btn btn-primary btn-sm'
+                        },
+                        showCloseButton: true,
+                        buttonsStyling: true,
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                    });
+
+                }
+
+            }
+
+            //---------
+            $('#btnGrabarPassword').click(function () {
+
+                try {
+
+                    var error = false;
+                    var clave = $("#UsuarioCambiarContrasena_Password").val();
+                    var clave2 = $("#UsuarioCambiarContrasena_RepetirPassword").val();
+
+                    //var strongRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})");
+
+                    //if (!strongRegex.test(clave)) {
+                    //    console.log("Las contraseñas...");
+                    //    f_alert("warning", "Advertencia", "Las contraseñas deben contener al menos 8 caracteres, 1 numero, una mayuscula y una minuscula");
+                    //    error = true;
+                    //}
+
+                    if (clave.length == 0) {
+                        $("#UsuarioCambiarContrasena_Password").html("Ingrese contraseña");
+                        f_alert("warning", "Advertencia", "Ingrese Nueva Contraseña");
+                        return false;
+                    }
+
+                    if (clave2.length == 0) {
+                        $("#UsuarioCambiarContrasena_RepetirPassword").html("Ingrese contraseña");
+                        f_alert("warning", "Advertencia", "Repita Nueva Contraseña");
+
+                        return false;
+                    }
+
+                    if (clave != clave2) {
+                        $("#UsuarioCambiarContrasena_Password").html("Las contraseñas no coinciden");
+                        f_alert("warning", "Advertencia", "Las contraseñas no coinciden");
+                        return false;
+                    }
+
+                    if (error) {
+                        return false;
+                    }
+                    else {
+                        $('#divLoading').show();
+                        return true;
+                    }
+
+                } catch (ex) {
+                    console.log(ex.message);
+                    $("#msg-error").text('Error: ' + ex.message);
+                    return false;
+                }
+
+            });
+
+            //---------
+            $("#btnGrabar").click(function () {
+
+
+
+            });
+            
+
+        });
+
+        function f_password_show_hide() {
+            var x = document.getElementById("UsuarioCambiarContrasena_Password");
+            var show_eye = document.getElementById("show_eye");
+            var hide_eye = document.getElementById("hide_eye");
+            hide_eye.classList.remove("d-none");
+            if (x.type === "password") {
+                x.type = "text";
+                show_eye.style.display = "none";
+                hide_eye.style.display = "block";
+            } else {
+                x.type = "password";
+                show_eye.style.display = "block";
+                hide_eye.style.display = "none";
+            }
+        }
+
+        function f_repetir_password_show_hide() {
+            var x = document.getElementById("UsuarioCambiarContrasena_RepetirPassword");
+            var show_eye = document.getElementById("show_eye_rep");
+            var hide_eye = document.getElementById("hide_eye_rep");
+            hide_eye.classList.remove("d-none");
+            if (x.type === "password") {
+                x.type = "text";
+                show_eye.style.display = "none";
+                hide_eye.style.display = "block";
+            } else {
+                x.type = "password";
+                show_eye.style.display = "block";
+                hide_eye.style.display = "none";
+            }
+        }
+
+    </script>
+}

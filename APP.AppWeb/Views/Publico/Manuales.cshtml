@@ -1,0 +1,267 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutPublico.cshtml";
+    ViewData["Title"] = "Manuales";
+}
+
+ 
+
+<style>
+    #viewpdf {
+        width: 100%;
+        height: 600px;
+        border: 1px solid rgba(0,0,0,.2);
+    }
+
+    .borderless td, .borderless th {
+        border: none;
+    }
+</style>
+
+<div class="container">
+    <div class="row mb-4 mt-4">
+        <div class="col text-center">
+            <h4 class="m-0 titulo-formulario">Sistema de Gestión de Devoluciones <br />Material de Capacitación</h4>
+            
+        </div>
+    </div>
+
+
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Columna de Manuales -->
+                <div class="col-lg-6">
+                    <div class="card adg-card card-outline">
+                        <div class="card-header bg-light">
+                            <h5 class="card-title titulo-formulario">Manuales</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table borderless">
+                                <tr>
+                                    <td>Manual SGD de Administrador</td>
+                                    <td>
+                                        <button type="button" class="verPDF btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verPDFModal" data-id="SGD_MUS_ModuloSGD_Administrador.pdf">
+                                            <i class="fas fa-file-pdf me-1"></i> Ver Manual
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Manual SGD de Corporativo</td>
+                                    <td>
+                                        <button type="button" class="verPDF btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verPDFModal" data-id="SGD_MUS_ModuloSGD_Corporativo.pdf">
+                                            <i class="fas fa-file-pdf me-1"></i> Ver Manual
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Manual SGD de Sede</td>
+                                    <td>
+                                        <button type="button" class="verPDF btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verPDFModal" data-id="SGD_MUS_ModuloSGD_Sede.pdf">
+                                            <i class="fas fa-file-pdf me-1"></i> Ver Manual
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Manual SGD de Área</td>
+                                    <td>
+                                        <button type="button" class="verPDF btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verPDFModal" data-id="SGD_MUS_ModuloSGD_Area.pdf">
+                                            <i class="fas fa-file-pdf me-1"></i> Ver Manual
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Manual SGD de Profesional</td>
+                                    <td>
+                                        <button type="button" class="verPDF btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verPDFModal" data-id="SGD_MUS_ModuloSGD_Profesional.pdf">
+                                            <i class="fas fa-file-pdf me-1"></i> Ver Manual
+                                        </button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna de Videos -->
+                <div class="col-lg-6">
+                    <div class="card adg-card card-outline">
+                        <div class="card-header bg-light">
+                            <h5 class="card-title titulo-formulario">Videos</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table borderless">
+                                <tr>
+                                    <td>Ingreso al Sistema (todos los roles)</td>
+                                    <td>
+                                        <button type="button" class="verVideo btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verVideoModal" data-id="SGD_MUS_ModuloSGD_Acceso.mp4">
+                                            <i class="fas fa-file-video me-1"></i> Ver Video
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rol Corporativo</td>
+                                    <td>
+                                        <button type="button" class="verVideo btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verVideoModal" data-id="SGD_MUS_ModuloSGD_Corporativo.mp4">
+                                            <i class="fas fa-file-video me-1"></i> Ver Video
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rol Facturador de la Sede</td>
+                                    <td>
+                                        <button type="button" class="verVideo btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verVideoModal" data-id="SGD_MUS_ModuloSGD_Sede.mp4">
+                                            <i class="fas fa-file-video me-1"></i> Ver Video
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rol Coordinador de Área</td>
+                                    <td>
+                                        <button type="button" class="verVideo btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verVideoModal" data-id="SGD_MUS_ModuloSGD_Area.mp4">
+                                            <i class="fas fa-file-video me-1"></i> Ver Video
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Rol Profesional del Área</td>
+                                    <td>
+                                        <button type="button" class="verVideo btn btn-primary btn-sm" data-toggle="modal"
+                                                data-target="#verVideoModal" data-id="SGD_MUS_ModuloSGD_Profesional_Registro.mp4?v=2">
+                                            <i class="fas fa-file-video me-1"></i> Ver Video
+                                        </button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+<!-- /.content-wrapper -->
+
+<div class="modal fade" id="verPDFModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Ver Archivo PDF</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div id="viewpdf"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="verVideoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Ver Video</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body text-center">
+                <video id="videoVisor" width="100%" height="auto" controls>
+                    <source id="videoSource" src="" type="video/mp4" />
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<input type="hidden" id="AppDomainUrl" name="AppDomainUrl" value="@Model.AppDomainUrl" />
+<input type="hidden" id="AppRutaManuales" name="AppRutaManuales" value="@Url.Action("manuales", "archivos")" />
+
+<input type="hidden" value="@TempData["APP_RESPONSE"]" id="app-response" />
+<input type="hidden" value="@TempData["APP_MESSAGE"]" id="app-message" />
+
+
+@section scripts {
+    <script src="~/js/pdfobject.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.verPDF').on('click', function () {
+                var id = $(this).data('id');
+                var appDomainUrl = $("#AppDomainUrl").val();
+                var appRutaManuales = $("#AppRutaManuales").val();
+
+                // Asegúrate que no termina en "/" doble
+                if (appRutaManuales.endsWith("/")) {
+                    appRutaManuales = appRutaManuales.slice(0, -1);
+                }
+
+                var ruta = appDomainUrl + appRutaManuales + "/" + id;
+
+                var viewer = $('#viewpdf');
+                PDFObject.embed(ruta, viewer);
+            });
+
+            $('.verVideo').on('click', function () {
+                var id = $(this).data('id'); // ejemplo: "SGD_MUS_ModuloSGD_Profesional_Registro.mp4"
+                var appDomainUrl = $("#AppDomainUrl").val(); // ejemplo: "https://localhost:7046"
+                var appRutaManuales = $("#AppRutaManuales").val(); // ejemplo: "/archivos/manuales"
+
+                // Asegúrate que no termina en "/" doble
+                if (appRutaManuales.endsWith("/")) {
+                    appRutaManuales = appRutaManuales.slice(0, -1);
+                }
+
+                var ruta = appDomainUrl + appRutaManuales + "/" + id;
+
+                console.log("Ruta final del video:", ruta);
+
+                // Cambiar el src del video
+                var video = document.getElementById("videoVisor");
+                var source = document.getElementById("videoSource");
+
+                source.setAttribute('src', ruta);
+                video.load(); // <-- esto es crucial para que recargue el video
+                //video.play(); // opcional: reproduce automáticamente
+            });
+
+
+            $('#verVideoModal').on('hidden.bs.modal', function () {
+              var video = document.getElementById("videoVisor");
+              video.pause();
+              video.currentTime = 0; // opcional: reiniciar el video
+            });
+
+        });
+    </script>
+}

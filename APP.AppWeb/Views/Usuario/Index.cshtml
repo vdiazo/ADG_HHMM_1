@@ -1,0 +1,287 @@
+﻿@model APP.AppWeb.Models.UsuarioView
+@{
+    int count = 1;
+}
+
+<style type="text/css">
+
+    /* Estilo general */
+    .search-container {
+        display: flex; /* Hace que los elementos sean flexibles */
+        justify-content: space-between; /* Coloca el campo de búsqueda a la izquierda y el botón a la derecha */
+        align-items: center; /* Alinea verticalmente ambos elementos */
+        padding: 1px; /* Espaciado interno */
+    }
+
+    .search-bar {
+        display: flex; /* Alinea el texto "Buscar" y el input horizontalmente */
+        align-items: center; /* Centra verticalmente el texto y el input */
+        gap: 5px; /* Espacio entre el texto "Buscar" y el input */
+    }
+
+        .search-bar input {
+            width: 200px; /* Ancho del campo de búsqueda */
+            padding: 2px; /* Espaciado interno del input */
+            border-radius: 3px; /* Bordes redondeados */
+        }
+
+</style>
+
+<input type="hidden" value="@TempData["APP_RESPONSE"]" id="app-response" />
+<input type="hidden" value="@TempData["APP_MESSAGE"]" id="app-message" />
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                    <h4 class="m-0 titulo-formulario">Consulta de Usuarios</h4>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">
+                        
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="content">
+    <div class="container-fluid">
+        <div class="card adg-card card-outline">
+
+            <div class="card-header">
+                <!-- Contenedor principal -->
+                <div class="search-container">
+                    <!-- Campo de búsqueda -->
+                    <div class="search-bar">
+                        Buscar
+                        <input type="text" class="form-control form-control-sm"
+                               id="textoBusqueda"
+                               name="textoBusqueda" placeholder="Buscar.." autocomplete="off" />
+
+                        <form id="frmBuscar" asp-controller="Usuario" asp-action="Index" method="post">
+                            <select asp-for="IdSede"
+                                    class="form-control form-control-sm"
+                                    asp-items="@(new SelectList(Model.ListaSede,"IdSede", "Nombre"))">
+                                <option value="0">- Todos -</option>
+                            </select>
+                        </form>
+
+                    </div>
+                    <!-- Botón Exportar -->
+                    <button id="btnGenerarReporte" class="btn btn-primary btn-sm">
+                        <i class="fas fa-file-excel"></i>
+                        Exportar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-body p-2 pt-3">
+
+
+                <div class="table-responsive">
+
+                    <table id="tbUsuario" class="table table-sm table-hover table-bordered table-background-white" width="100%" style="font-size:0.7rem">
+                        <thead class="">
+                            <tr class="text-primary">
+                                <th>#</th>
+                                <th>Sede</th>
+                                <th>Nombre</th>
+                                <th>Login</th>
+                                <th>Email</th>
+                                <th>Telefono</th>
+                                <th>Perfil</th>
+                                <th>Area</th>
+                                <th>Es Coordinador?</th>
+
+                                <th>Fcha Inicio Act</th>
+                                <th>Fcha Fin Act</th>
+                                @* <th></th> *@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var usuario in Model.Usuarios)
+                            {
+                                <tr>
+                                    <td>@count</td>
+                                    <td>@usuario.Sede</td>
+                                    @* <td>@usuario.IdUsuario</td> *@
+                                    <td>@usuario.Nombre</td>
+                                    <td>@usuario.Login</td>
+                                    <td>@usuario.Email</td>
+                                    <td>@usuario.Telefono</td>
+                                    <td>@usuario.Perfil</td>
+                                    <td>@usuario.Area</td>
+                                    <td>@usuario.EsCoordinador</td>
+
+                                    <td>@Convert.ToDateTime(usuario.FechaInicio).ToString("dd/MM/yyyy")</td>
+                                    <td>@Convert.ToDateTime(usuario.FechaCaducidad).ToString("dd/MM/yyyy")</td>
+                                    @* <td>
+                                        <a class="btn btn-primary btn-sm btn-loading" title="Editar"
+                                           asp-controller="Usuario"
+                                           asp-action="Detalle"
+                                           asp-route-id="@usuario.GuidRegistro">
+                                            <i class="fas fa-pen"></i>
+                                        </a>
+                                    </td> *@
+                                </tr>
+
+                                count++;
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+@Html.AntiForgeryToken()
+
+@section scripts {
+
+    <!-- DataTables  & Plugins -->
+    <script src="~/vendor/plugins/datatables/jquery.dataTables.js"></script>
+    <script src="../vendor/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="../vendor/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            f_message_temporal();
+
+            var oTable = $("#tbUsuario").DataTable({
+                "paging": true,
+                "lengthChange": false,
+                "searching": true,
+                "ordering": true,
+                "info": false,
+                "autoWidth": true,
+                "responsive": true,
+                "processing": true,
+                "pageLength": 20,
+                "dom": '<"row"<"col-sm-4"><"col-sm-4 text-center">>t<"row"<"col-sm-4"><"col-sm-4 text-center"p>>',
+                "language": {
+                    "sProcessing": "<span class='fa-stack fa-lg'><i class='fa fa-spinner fa-spin fa-stack-2x fa-fw'></i></span>&emsp;Refrescando ...",
+                    "sSearch": "Buscar:",
+                    "sLengthMenu": "Mostrar _MENU_",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    }
+                },
+
+            });
+
+            $('#textoBusqueda').keyup(function () {
+                console.log("ENTRO");
+                oTable.search($(this).val()).draw();
+            });
+
+            document.getElementById("btnGenerarReporte").addEventListener("click", async function () {
+
+                const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                const idSede = document.getElementById("IdSede").value;
+
+                f_loading();
+                try {
+                    // Enviar una solicitud POST al backend usando Fetch API
+                    const url = `@Url.Action("GenerarReporteUsuario", "Usuario")?idSede=${idSede}`;
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json", "RequestVerificationToken": token}
+                    });
+
+                    
+
+                    // Detectar si el servidor redirigió (sesión expirada)
+                    if (response.redirected) {
+                        window.location.href = response.url;
+                        return;
+                    }
+
+                    if (!response.ok) {
+                        throw new Error("Error en la respuesta del servidor");
+                    }
+
+                    // Verificar si la respuesta es exitosa
+                    if (response.ok) {
+                        var nombre = `Reporte de Usuario ${@DateTime.Now.ToString("yyyyMMddhhmm").ToString()}.xlsx`;
+                        // Crear un enlace temporal para descargar el archivo
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = nombre;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                    } else {
+                        const errorData = await response.json();
+                        f_alert("E", "Error", errorData);
+                    }
+                } catch (error) {
+                    f_alert("E", "Error", error.message);
+                }
+                finally{
+                    f_remove_loading();
+                }
+            });
+
+            $('#IdSede').on('change', function () {
+                $('#frmBuscar').submit();
+            });
+
+        });
+
+        function f_message_temporal() {
+
+            var app_response = $("#app-response").val();
+            var app_message = $("#app-message").val();
+            console.log(app_response, app_message)
+            if (app_response == "S") {
+                f_alert("s", "", app_message);
+            }
+            else {
+
+                if (app_response == "E" || app_response == "W") {
+
+                    var app_title = "Advertencia";
+                    if (app_response == "E") app_title = "Error";
+
+                    Swal.fire({
+                        title: '<div style="font-size:1rem">' + app_title + '</div>',
+                        html: '<div style="font-size:1rem">' + app_message + '</div>',
+                        icon: app_response == "E" ? "error" : "warning",
+                        confirmButtonColor: '#007bff',
+                        confirmButtonText: 'Ok',
+                        customClass: {
+                            confirmButton: 'btn btn-primary btn-sm'
+                        },
+                        showCloseButton: true,
+                        buttonsStyling: true,
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                    });
+
+                }
+
+            }
+        }
+
+
+    </script>
+}

@@ -1,0 +1,75 @@
+## Archivos de compilación
+bin/
+obj/
+
+## Archivos de publicación
+publish/
+out/
+
+## Archivos del entorno de desarrollo
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Archivos generados por el sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Archivos temporales
+*.log
+*.tmp
+*.bak
+Log_*.txt
+**/Log_*.txt
+
+## Paquetes
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+## Configuración de Rider/JetBrains
+.idea/
+*.sln.iml
+
+## Archivos de configuración de dependencia
+project.lock.json
+project.fragment.lock.json
+
+## Archivos de configuración secretos (opcional)
+appsettings.*.json
+!appsettings.json
+
+## Certificados de desarrollo
+*.pfx
+*.cer
+*.key
+
+## Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+## Archivos del sistema de seguimiento de cambios de Git
+*.orig
+
+## Archivos generados por herramientas de testing o análisis
+TestResult.xml
+TestResults/
+*.VisualState.xml
+
+## Archivos de configuraciones de usuario locales
+*.vs/
+.vs/
+
+# Dotnet tools
+.dotnet-tools/
+
+# Archivos generados por Visual Studio Code
+.history/
+
+# Archivos temporales de compilación cruzada
+artifacts/

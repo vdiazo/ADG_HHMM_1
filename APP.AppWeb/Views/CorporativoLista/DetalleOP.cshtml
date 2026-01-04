@@ -1,0 +1,1741 @@
+﻿@model APP.AppWeb.Models.Corporativo.CorporativoDetalleViewModel
+@{
+
+    ViewData["Title"] = "Detalle Orden de Pago";
+    string origenArchivo = APP.AppDomain.Utils.AppConstantHelper.ORIGEN_ARCHIVO_CORPORATIVO;
+
+
+
+}
+
+@section Styles {
+
+    <link href="~/vendor/plugins/dropzone/min/dropzone.min.css" rel="stylesheet" />
+
+    <!-- DataTables CSS -->
+    <link href="~/vendor/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+
+    <style>
+        .dataTables_paginate {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px; /* Para darle espacio al paginador */
+        }
+
+        /* Centra el paginador */
+        .dt-paging {
+            text-align: center !important;
+            float: none !important;
+            margin-top: 1em;
+        }
+
+        .dropzone {
+            border: 1px solid #ccc !important; /* Borde más delgado */
+            border-radius: 4px !important; /* Esquinas redondeadas como el input */
+            background-color: #fff;
+            min-height: 100px;
+            padding: 10px;
+            box-shadow: none;
+            font-size: 14px;
+        }
+
+            .dropzone.dz-started .dz-message {
+                display: block;
+            }
+
+            .dropzone .dz-message {
+                color: #666;
+                text-align: center;
+                font-style: italic;
+            }
+
+
+        #viewpdf {
+            width: 100%;
+            height: 600px;
+            border: 1px solid rgba(0,0,0,.2);
+        }
+
+        .borderless td, .borderless th {
+            border: none;
+        }
+
+    </style>
+
+}
+
+
+<div class="content-wrapper">
+
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h1 class="m-0 titulo-formulario">Oden de Pago: OP 20251101</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="@Url.Action("","CorporativoLista")" class="btn btn-secondary py-1">Cerrar</a></li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">Corporativo</li>
+
+                    @if (ViewBag.Id == "1")
+                    {
+                        <li class="breadcrumb-item"><a href="@Url.Action("OrdenPago", "CorporativoLista")">Orden de Pago</a></li>
+                    }
+                    @if (ViewBag.Id == "2")
+                    {
+                        <li class="breadcrumb-item"><a href="@Url.Action("AprobacionOrdenPago", "CorporativoLista")">Orden de Pago</a></li>
+                    }
+                    @if (ViewBag.Id == "3")
+                    {
+                        <li class="breadcrumb-item"><a href="@Url.Action("PagarOrdenPago", "CorporativoLista")">Orden de Pago</a></li>
+                    }
+
+                    <li class="breadcrumb-item active" aria-current="page">Detalle</li>
+                </ol>
+            </nav>
+            <div class="row">
+                <div class="col-sm-6">
+                    <label class="my-0 py-0">
+                        Ver Video Tutorial
+                        <button type="button" class="btn btn-link p-0 ml-2"
+                                data-toggle="modal"
+                                data-target="#verVideoModal"
+                                data-videourl="/archivos/manuales/SGD_MUS_ModuloSGD_Corporativo.mp4"
+                                title="Ver tutorial en video">
+                            <i class="fas fa-video fa-lg text-primary"></i>
+                        </button>
+                    </label>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </div>
+
+    <div class="content">
+
+        <div class="container-fluid">
+
+            <form asp-controller="CorporativoDetalle" asp-action="Actualizar" method="post" id="frmFactura">
+
+                <div class="card card-secondary card-outline">
+                    <div class="card-header">
+                        Datos de Orden de Pago
+                    </div>
+
+                    <div class="card-body">
+
+
+                        <div class="row mt-1">
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Orden de Pago</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="20251101" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Banco</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="BBVA" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Fecha de Generación</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="10/11/2025" disabled />
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">N° de Liquidaciones</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="3" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">N° de Facturas</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="8" disabled />
+                            </div>
+                            @if (ViewBag.Id == "3")
+                            {
+                                <div class="col-sm-2">
+                                    <label class="adg-label ">Estado de Aprobación</label>
+                                    <input type="text" class="form-control bg-gradient-info" id="txtNumeroComprobante" readonly value="Aprobado" disabled />
+                                </div>
+
+                            } else
+                            {
+                                <div class="col-sm-2">
+                                    <label class="adg-label ">Estado de Aprobación</label>
+                                    <input type="text" class="form-control bg-gradient-info" id="txtNumeroComprobante" readonly value="En Aprobación" disabled />
+                                </div>
+                            }
+
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Sub Total (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="40,000.00" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">IGV (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="7,200.00" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Imp. Renta (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="--" disabled />
+                            </div>
+                            <div class="col-lg-2 col-md-2 col-sm-12">
+                                <label class="adg-label">Total (S/.)</label>
+                                <input type="text" class="form-control" id="txtNumeroComprobante" readonly value="47,200.00" disabled />
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer">
+                        @if (ViewBag.Id == "2")
+                        {
+                            <button type="button"
+                                    class="btn btn-danger"
+                                    data-toggle="modal"
+                                    data-target="#rechazarFacturaModal">
+                                Devolver
+                            </button>
+                            <button type="button"
+                                    class="btn bg-gradient-success border-success ml-1"
+                                    id="btnCerrarExpediente"
+                                    name="btnCerrarExpediente">
+                                Aprobar
+                            </button>
+                        }
+
+
+                    </div>
+
+                </div>
+
+ 
+
+            </form>
+
+
+
+            <form asp-controller="CorporativoDetalle" asp-action="Actualizar" method="post" id="frmFactura">
+
+                <div class="card card-secondary card-outline">
+                    <div class="card-header">
+                        Detalle de Aprobación
+                    </div>
+
+                    <div class="card-body">
+
+                        @if (ViewBag.Id == "3")
+                        {
+                            <table class="table table-sm table-bordered mt-1 w-75">
+                                <thead class="bg-secondary">
+                                    <tr class="text-center">
+                                        <th>#</th>
+                                        <th>Rol</th>
+                                        <th>Estado</th>
+                                        <th>Nombre</th>
+                                        <th>Fecha de Aprobación</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblListaArchivos">
+                                    <tr>
+                                        <td class="text-center">1</td>
+                                        <td>
+                                            Jefatura de la Sede
+                                        </td>
+                                        <td class="text-center text-success">
+                                            Aprobado
+                                        </td>
+                                        <td>
+                                            Luis Flores
+                                        </td>
+                                        <td>
+                                            16/11/2005 11:15 am
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">2</td>
+                                        <td>
+                                            Gerente Administrativo
+                                        </td>
+                                        <td class="text-center text-success">
+                                            Aprobado
+                                        </td>
+                                        <td>
+                                            Maria Reyes
+                                        </td>
+                                        <td>
+                                            16/11/2005 11:15 am
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">3</td>
+                                        <td>
+                                            Corporativo
+                                        </td>
+                                        <td class="text-center text-success">
+                                            Aprobado
+                                        </td>
+                                        <td>
+                                            Andrea Fernandez
+                                        </td>
+                                        <td>
+                                            15/11/2005 11:15 am
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+
+                        }
+                        else
+                        {
+                            <table class="table table-sm table-bordered mt-1 w-75">
+                                <thead class="bg-secondary">
+                                    <tr class="text-center">
+                                        <th>#</th>
+                                        <th>Rol</th>
+                                        <th>Estado</th>
+                                        <th>Nombre</th>
+                                        <th>Fecha de Aprobación</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblListaArchivos">
+                                    <tr>
+                                        <td class="text-center">1</td>
+                                        <td>
+                                            Jefatura de la Sede
+                                        </td>
+                                        <td class="text-center text-success">
+                                            Aprobado
+                                        </td>
+                                        <td>
+                                            Luis Flores
+                                        </td>
+                                        <td>
+                                            16/11/2005 11:15 am
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">2</td>
+                                        <td>
+                                            Gerente Administrativo
+                                        </td>
+                                        <td class="text-center text-danger">
+                                            Pendiente de Aprobación
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="text-center">3</td>
+                                        <td>
+                                            Gerente General
+                                        </td>
+                                        <td class="text-center text-danger">
+                                            Pendiente de Aprobación
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">4</td>
+                                        <td>
+                                            Corporativo
+                                        </td>
+                                        <td class="text-center text-danger">
+                                            Pendiente de Aprobación
+                                        </td>
+                                        <td>
+
+                                        </td>
+                                        <td>
+
+                                        </td>
+                                    </tr>
+
+
+
+                                </tbody>
+                            </table>
+
+                        }
+
+
+
+
+                    </div>
+ 
+
+                </div>
+
+                <input type="hidden" asp-for="IdExpediente" />
+                <input type="hidden" asp-for="GuidRegistro" />
+                <input type="hidden" asp-for="TipoAccion" />
+
+            </form>
+
+
+            <form asp-controller="CorporativoDetalle" asp-action="Actualizar" method="post" id="frmFactura">
+
+                <!-- ✅ RESUMEN POR LIQUIDACIÓN (colocar antes de la tabla detalle) -->
+                <div class="mb-3">
+                    <div class="card card-secondary card-outline">
+                        <div class="card-header">
+                            Resumen por Liquidación
+                        </div>
+
+                        <div class="card-body p-2">
+
+                            <div class="table-responsive">
+                                <table id="liquidacionesResumenTable"
+                                       class="table table-sm table-bordered table-hover mb-0"
+                                       style="background-color:#FFFFFF;width:100%">
+
+                                    <thead class="bg-secondary">
+                                        <tr class="text-center">
+                                            <th width="30px"></th>
+                                            <th>Liquidación</th>
+                                            <th>Descripción</th>
+                                            <th>Tipo de Liquidación</th>
+                                            <th>Periodo</th>
+                                            <th>Banco</th>
+
+                                            <!-- opcionales (recomendado) -->
+                                            <th>N° de Facturas.</th>
+
+                                            <!-- totales -->
+                                            <th>Sub Total<br />S/.</th>
+                                            <th>IGV<br />S/.</th>
+                                            <th>Imp. Renta<br />S/.</th>
+                                            <th>Total<br />S/.</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <!-- Ejemplo con tus datos (sumas por liquidación) -->
+                                        <tr>
+                                            <td class="text-center">
+                                                <button class="btn btn-primary btn-sm" title="Ver detalle">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </td>
+                                            <td class="text-center"><b>2025110825</b></td>
+                                            <td>CREDITO, PROD 20251106</td>
+                                            <td>Servicio de Laboratorio</td>
+                                            <td class="text-center">05/11/2025</td>
+                                            <td class="text-center">BBVA</td>
+
+                                            <td class="text-center">3</td>
+
+                                            <td class="text-right"><b>15,000.00</b></td>
+                                            <td class="text-right"><b>2,700.00</b></td>
+                                            <td class="text-right"><b>0.00</b></td>
+                                            <td class="text-right"><b>17,700.00</b></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="text-center">
+                                                <button class="btn btn-primary btn-sm" title="Ver detalle">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </td>
+                                            <td class="text-center"><b>2025110826</b></td>
+                                            <td>CREDITO, PROD 20251107</td>
+                                            <td>Servicio de Laboratorio</td>
+                                            <td class="text-center">05/11/2025</td>
+                                            <td class="text-center">BBVA</td>
+
+                                            <td class="text-center">3</td>
+
+                                            <td class="text-right"><b>15,000.00</b></td>
+                                            <td class="text-right"><b>2,700.00</b></td>
+                                            <td class="text-right"><b>0.00</b></td>
+                                            <td class="text-right"><b>17,700.00</b></td>
+                                        </tr>
+
+                                        <tr>
+                                            <td class="text-center">
+                                                <button class="btn btn-primary btn-sm" title="Ver detalle">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </td>
+                                            <td class="text-center"><b>2025110827</b></td>
+                                            <td>CREDITO, PROD 20251108</td>
+                                            <td>Servicio de Laboratorio</td>
+                                            <td class="text-center">05/11/2025</td>
+                                            <td class="text-center">BBVA</td>
+
+                                            <td class="text-center">2</td>
+
+                                            <td class="text-right"><b>10,000.00</b></td>
+                                            <td class="text-right"><b>1,800.00</b></td>
+                                            <td class="text-right"><b>0.00</b></td>
+                                            <td class="text-right"><b>11,800.00</b></td>
+                                        </tr>
+                                    </tbody>
+
+                                    <!-- Fila total general (opcional pero recomendado) -->
+                                    <tfoot>
+                                        <tr class="bg-light">
+                                            <th colspan="6" class="text-right">TOTAL GENERAL</th>
+                                            <th class="text-center">8</th>
+                                            <th class="text-right"><b>40,000.00</b></th>
+                                            <th class="text-right"><b>7,200.00</b></th>
+                                            <th class="text-right"><b>0.00</b></th>
+                                            <th class="text-right"><b>47,200.00</b></th>
+                                        </tr>
+                                    </tfoot>
+
+                                </table>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="card card-secondary card-outline">
+                    <div class="card-header">
+                        Detalle de Liquidaciones
+                    </div>
+
+                    <div class="card-body">
+
+                        <table id="facturasTable" class="table table-sm table-bordered table-background-white tabla-pequena table-hover" style="background-color:#FFFFFF;width:100%">
+                            <thead class="bg-secondary">
+                                <tr class="text-center">
+                                    <th width="30px"></th>
+                                    <th>Liquidacion</th>
+                                    <th>Descripción</th>
+                                    <th>Tipo de Liquidación</th>
+                                    <th>Periodo</th>
+                                    <th>RUC</th>
+                                    <th>Tipo Proveedor</th>
+                                    <th>Razón Social</th>
+                                    <th>Banco</th>
+                                    <th>Comprobante<br />Factura / RHE </th>
+                                    <th>Sub Total<br />S/.</th>
+                                    <th>IGV<br />S/.</th>
+                                    <th>Imp. Renta<br />S/.</th>
+                                    <th>Total<br />S/.</th>
+
+                                    @* <th>Usuario<br />Registro</th> *@
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td class="text-center">
+                                        <button class="btn btn-primary btn-sm"
+                                                onclick="location.href='@Url.Action("Detalle", "CorporativoDetalle", new { id = "1" })'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                    <td align="center">2025110825</td>
+                                    <td>CREDITO, PROD 20251106</td>
+                                    <td>Servicio de Laboratorio</td>
+                                    <td>05/11/2025</td>
+                                    <td>20125625150</td>
+                                    <td>Cía Médica</td>
+                                    <td>BIOMEDICAL SERVICE EIRL</td>
+                                    <td align="center">BBVA</td>
+                                    <td align="center">F102-00120</td>
+                                    <td align="center">5000.00</td>
+                                    <td align="center">900.00</td>
+                                    <td align="center"> -- </td>
+                                    <td align="center">5900.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <button class="btn btn-primary btn-sm"
+                                                onclick="location.href='@Url.Action("Detalle", "CorporativoDetalle", new { id = "1" })'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                    <td align="center">2025110825</td>
+                                    <td>CREDITO, PROD 20251106</td>
+                                    <td>Servicio de Laboratorio</td>
+                                    <td>05/11/2025</td>
+                                    <td>20125625150</td>
+                                    <td>Cía Médica</td>
+                                    <td>LAB SUIZA EIRL</td>
+                                    <td align="center">BBVA</td>
+                                    <td align="center">F102-00121</td>
+                                    <td align="center">5000.00</td>
+                                    <td align="center">900.00</td>
+                                    <td align="center"> -- </td>
+                                    <td align="center">5900.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <button class="btn btn-primary btn-sm"
+                                                onclick="location.href='@Url.Action("Detalle", "CorporativoDetalle", new { id = "1" })'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                    <td align="center">2025110825</td>
+                                    <td>CREDITO, PROD 20251106</td>
+                                    <td>Servicio de Laboratorio</td>
+                                    <td>05/11/2025</td>
+                                    <td>20125625150</td>
+                                    <td>Cía Médica</td>
+                                    <td>CARRANZA SERVICE EIRLL</td>
+                                    <td align="center">BBVA</td>
+                                    <td align="center">F102-00122</td>
+                                    <td align="center">5000.00</td>
+                                    <td align="center">900.00</td>
+                                    <td align="center"> -- </td>
+                                    <td align="center">5900.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <button class="btn btn-primary btn-sm"
+                                                onclick="location.href='@Url.Action("Detalle", "CorporativoDetalle", new { id = "1" })'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                    <td align="center">2025110826</td>
+                                    <td>CREDITO, PROD 20251107</td>
+                                    <td>Servicio de Laboratorio</td>
+                                    <td>05/11/2025</td>
+                                    <td>20125625150</td>
+                                    <td>Cía Médica</td>
+                                    <td>BIOMEDICAL SERVICE EIRL</td>
+                                    <td align="center">BBVA</td>
+                                    <td align="center">F102-00120</td>
+                                    <td align="center">5000.00</td>
+                                    <td align="center">900.00</td>
+                                    <td align="center"> -- </td>
+                                    <td align="center">5900.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <button class="btn btn-primary btn-sm"
+                                                onclick="location.href='@Url.Action("Detalle", "CorporativoDetalle", new { id = "1" })'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                    <td align="center">2025110826</td>
+                                    <td>CREDITO, PROD 20251107</td>
+                                    <td>Servicio de Laboratorio</td>
+                                    <td>05/11/2025</td>
+                                    <td>20125625150</td>
+                                    <td>Cía Médica</td>
+                                    <td>LAB SUIZA EIRL</td>
+                                    <td align="center">BBVA</td>
+                                    <td align="center">F102-00121</td>
+                                    <td align="center">5000.00</td>
+                                    <td align="center">900.00</td>
+                                    <td align="center"> -- </td>
+                                    <td align="center">5900.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <button class="btn btn-primary btn-sm"
+                                                onclick="location.href='@Url.Action("Detalle", "CorporativoDetalle", new { id = "1" })'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                    <td align="center">2025110826</td>
+                                    <td>CREDITO, PROD 20251107</td>
+                                    <td>Servicio de Laboratorio</td>
+                                    <td>05/11/2025</td>
+                                    <td>20125625150</td>
+                                    <td>Cía Médica</td>
+                                    <td>CARRANZA SERVICE EIRLL</td>
+                                    <td align="center">BBVA</td>
+                                    <td align="center">F102-00122</td>
+                                    <td align="center">5000.00</td>
+                                    <td align="center">900.00</td>
+                                    <td align="center"> -- </td>
+                                    <td align="center">5900.00</td>
+                                </tr>
+
+
+                                <tr>
+                                    <td class="text-center">
+                                        <button class="btn btn-primary btn-sm"
+                                                onclick="location.href='@Url.Action("Detalle", "CorporativoDetalle", new { id = "1" })'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                    <td align="center">2025110827</td>
+                                    <td>CREDITO, PROD 20251108</td>
+                                    <td>Servicio de Laboratorio</td>
+                                    <td>05/11/2025</td>
+                                    <td>20125625150</td>
+                                    <td>Cía Médica</td>
+                                    <td>LAB SUIZA EIRL</td>
+                                    <td align="center">BBVA</td>
+                                    <td align="center">F102-00121</td>
+                                    <td align="center">5000.00</td>
+                                    <td align="center">900.00</td>
+                                    <td align="center"> -- </td>
+                                    <td align="center">5900.00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">
+                                        <button class="btn btn-primary btn-sm"
+                                                onclick="location.href='@Url.Action("Detalle", "CorporativoDetalle", new { id = "1" })'">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                    <td align="center">2025110827</td>
+                                    <td>CREDITO, PROD 20251108</td>
+                                    <td>Servicio de Laboratorio</td>
+                                    <td>05/11/2025</td>
+                                    <td>20125625150</td>
+                                    <td>Cía Médica</td>
+                                    <td>CARRANZA SERVICE EIRLL</td>
+                                    <td align="center">BBVA</td>
+                                    <td align="center">F102-00122</td>
+                                    <td align="center">5000.00</td>
+                                    <td align="center">900.00</td>
+                                    <td align="center"> -- </td>
+                                    <td align="center">5900.00</td>
+                                </tr>
+
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-light font-weight-bold">
+                                    <td colspan="10" class="text-right">
+                                        TOTAL GENERAL
+                                    </td>
+                                    <th class="text-right"><b>40,000.00</b></th>
+                                    <th class="text-right"><b>7,200.00</b></th>
+                                    <th class="text-right"><b>0.00</b></th>
+                                    <th class="text-right"><b>47,200.00</b></th>
+                                </tr>
+                            </tfoot>
+
+
+
+                        </table>
+
+                    </div>
+
+ 
+                </div>
+
+                <input type="hidden" asp-for="IdExpediente" />
+                <input type="hidden" asp-for="GuidRegistro" />
+                <input type="hidden" asp-for="TipoAccion" />
+
+            </form>
+
+            <!-- Bitacora -->
+            <div class="card card-secondary card-outline">
+                <div class="card-header">
+                    Bitacora
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm table-bordered mt-1">
+                        <thead class="bg-secondary">
+                            <tr class="text-center">
+                                <th>#</th>
+                                <th>Acción</th>
+                                <th>De</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tblListaArchivos">
+                            <tr>
+                                <td class="text-center">1</td>
+                                <td>
+                                    Se generó Orden de Pago 20251101
+                                </td>
+                                <td>
+                                    Andrea Fernandez
+                                </td>
+                                <td>
+                                    15/11/2005 11:15 am
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">2</td>
+                                <td>
+                                    Se envíó a aprobación
+                                </td>
+                                <td>
+                                    Andrea Fernandez
+                                </td>
+                                <td>
+                                    16/11/2005 11:15 am
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">3</td>
+                                <td>
+                                    El Rol Corporativo aprobó la Orden de Pago
+                                </td>
+                                <td>
+                                    Andrea Fernandez
+                                </td>
+                                <td>
+                                    16/11/2005 11:15 am
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" data-backdrop="static" id="SeleccionarMotivoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content custom-modal-width">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Seleccionar Motivo
+                </h5>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" id="hdnTipoSeleccion" name="hdnTipoSeleccion" value="" />
+                <div class="row mb-2" id="motivo-actual">
+                    <div class="col-12">
+                        <input type="text" id="txtMotivoActual" name="txtMotivoActual" class="form-control" disabled>
+                        <input type="hidden" id="hdnGuidRegistroMotivo" name="hdnGuidRegistroMotivo" value="" />
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-12">
+                        <input type="text" id="txtBuscarMotivo" class="form-control" placeholder="Buscar..." autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <table id="tblMotivosModal" class="table table-sm table-bordered table-background-white" style="background-color:#FFFFFF;width:100%" data-url="@Url.Action("ListaMotivosJson", "CorporativoDetalle")">
+                            <thead>
+                                <tr>
+                                    <th>Condición</th>
+                                    <th>Area</th>
+                                    <th>Motivo</th>
+                                    <th width="50px">Sel</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                @*                 <button type="button" class="btn btn-primary" id="btnAgregarMotivo">
+                        Asignar
+                    </button> *@
+
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    Cerrar
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" data-backdrop="static" id="AgregarArchivosModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content custom-modal-width">
+
+            <form asp-action="Upload" enctype="multipart/form-data" id="uploadForm">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Seleccionar Archivo
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row mb-2">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Tipo Archivo</label>
+                            <select id="TipoArchivo" name="TipoArchivo"
+                                    class="form-control">
+                                <option value="">- Seleccione -</option>
+                            </select>
+                            <div class="invalid-feedback">Seleccione tipo de archivo</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Descripción</label>
+                            <textarea class="form-control" id="Descripcion" name="Descripcion" placeholder="" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="form-label">Archivo</label>
+                            <div class="dropzone" id="dropzoneArea"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit" class="btn btn-primary" id="btnAgregarArchivo">Agregar</button>
+
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+
+                </div>
+
+                <input type="hidden" id="IdExpediente" , name="IdExpediente" value="@Model.IdExpediente" />
+                <input type="hidden" id="GuidExpediente" , name="GuidExpediente" value="@Model.GuidRegistro" />
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" data-backdrop="static" id="EnviarSedeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content custom-modal-width">
+
+
+            <form method="post" asp-action="EnviarSede">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Rechazar Factura
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+@*                         <div class="col-6">
+                            <label class="col-form-label-sm mb-0">Tipo </label>
+                            <select asp-for="TipoComprobanteModal"
+                                    class="form-control" disabled>
+                                <option value="">- Seleccione -</option>
+                            </select>
+                        </div> *@
+                        <div class="col-6">
+                            <label class="col-form-label-sm mb-0">Comprobante </label>
+                            <input class="form-control" type="text" name="name" value="F102-00120" readonly />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Razón Social</label>
+                            <input class="form-control" type="text" value="BIOMEDICAL SERVICE EIRL" readonly />
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Comentarios</label>
+                            <textarea class="form-control" asp-for="ComentariosModel" placeholder="" rows="2" maxlength="300"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit" class="btn btn-danger" id="btnEnviarSedeModal">
+                        Rechazar Factura
+                    </button>
+
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+
+                </div>
+
+                <input type="hidden" id="GuidRegistroModal" , name="GuidRegistroModal" value="@Model.GuidRegistroModal" />
+
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" data-backdrop="static" id="ExtornoDevolucionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content custom-modal-width">
+
+            <form method="post" asp-action="ExtornoDevolucion"  enctype="multipart/form-data" >
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Extornar de Devolución
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="alert alert-default-danger" role="alert">
+                        Esta acción extornara la devolucion de la factura, la factura regresara a su estado COLOCADO.
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Justificación</label>
+                            <textarea class="form-control" 
+                                      id="JustificacionExtorno" 
+                                      name="JustificacionExtorno" 
+                                      placeholder="" 
+                                      rows="3" maxlength="300"
+                                      required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="col-form-label-sm mb-0">Archivo sustento</label>
+                            <input type="file" id="ArchivoSustentoExtorno" name="ArchivoSustentoExtorno" class="form-control" required />
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="submit" class="btn btn-morado" id="btnExtornarDevolucionModal">
+                        Extornar
+                    </button> 
+
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Cerrar
+                    </button>
+
+                </div>
+
+                <input type="hidden" id="GuidRegistroExtorno" , name="GuidRegistroExtorno" value="@Model.GuidRegistroModal" />
+
+            </form>
+
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="verVideoModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Ver Video</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <video id="videoVisor" width="100%" height="auto" controls>
+                    <source id="videoSource" src="" type="video/mp4" />
+                    Tu navegador no soporta reproducción de video.
+                </video>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="verPDFModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Ver Factura</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div id="viewpdf"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@Html.AntiForgeryToken()
+
+<input type="hidden" value="@TempData["APP_RESPONSE"]" id="app-response" />
+<input type="hidden" value="@TempData["APP_MESSAGE"]" id="app-message" />
+<input type="hidden" id="AppRutaManuales" name="AppRutaManuales" value="@Url.Action("manuales", "archivos")" />
+<input type="hidden" id="AppDomainUrl" name="AppDomainUrl" value="@ViewBag.AppDomainUrl" />
+
+@section scripts {
+
+    <script src="~/js/pdfobject.min.js"></script>
+    <script src="~/vendor/plugins/dropzone/min/dropzone.min.js"></script>
+
+    <!-- DataTables  & Plugins -->
+    <script src="~/vendor/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/vendor/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+
+        $('.verPDF').on('click', function () {
+            var id = $(this).data('id');
+            var appDomainUrl = $("#AppDomainUrl").val();
+            var appRutaManuales = $("#AppRutaManuales").val();
+
+            // Asegúrate que no termina en "/" doble
+            if (appRutaManuales.endsWith("/")) {
+                appRutaManuales = appRutaManuales.slice(0, -1);
+            }
+
+            var ruta = appDomainUrl + appRutaManuales + "/" + id;
+
+            var viewer = $('#viewpdf');
+            PDFObject.embed(ruta, viewer);
+        });
+
+
+        $('#verVideoModal').on('show.bs.modal', function (event) {
+          var button = $(event.relatedTarget);
+          var videoUrl = button.data('videourl');
+          var modal = $(this);
+          var video = modal.find('#videoVisor');
+          var source = modal.find('#videoSource');
+
+          source.attr('src', videoUrl);
+          video[0].load();
+          video[0].play();
+        });
+
+        $('#verVideoModal').on('hidden.bs.modal', function () {
+          var video = document.getElementById("videoVisor");
+          video.pause();
+          video.currentTime = 0;
+        });
+    </script>
+
+    <script type="text/javascript">
+
+        Dropzone.autoDiscover = false;
+
+        let archivoSubido = null;
+
+        let myDropzone = new Dropzone("#dropzoneArea", {
+            url: "#", // no se usará directamente
+            autoProcessQueue: false,
+            uploadMultiple: false,
+            maxFiles: 1,
+            paramName: "archivo",
+            addRemoveLinks: true,
+            dictDefaultMessage: "Arrastre el archivo aquí o haz clic para seleccionarlo",
+            dictRemoveFile: "Remover archivo",
+            dictMaxFilesExceeded: "Solo puedes subir un archivo.",
+            init: function () {
+                this.on("addedfile", function (file) {
+                    if (myDropzone.files.length > 1) {
+                        myDropzone.removeFile(myDropzone.files[0]);
+                    }
+                    archivoSubido = file;
+
+                });
+                this.on("removedfile", function () {
+                    archivoSubido = null;
+                });
+            }
+        });
+
+        // document.getElementById("uploadForm").addEventListener("submit", function (e) {
+        //     e.preventDefault();
+
+        //     const tipoArchivo = document.getElementById("TipoArchivo");
+        //     let msgerror = [];
+
+        //     if (tipoArchivo.value.length == 0) {
+        //         msgerror.push("Seleccione tipo de archivo");
+        //         tipoArchivo.classList.add("is-invalid");
+        //         const errorMsg = tipoArchivo.nextElementSibling;
+        //         errorMsg.style.display = "block"; // Muestra el mensaje
+        //     }
+
+        //     if (!archivoSubido) {
+        //         msgerror.push("Seleccione un archivo");
+        //     }
+
+        //     if (msgerror.length > 0) {
+
+        //         var shtml = "<div align='left'><ul>";
+        //         msgerror.forEach(function (item, index) {
+        //             shtml = shtml + "<li>" + item + "</li>";
+        //         });
+        //         var shtml = shtml + "</ul></div>";
+
+        //         f_alert("warning", "Advertencia", shtml);
+
+        //         return false;
+        //     }
+
+        //     //----
+        //     const formData = new FormData();
+        //     formData.append("archivo", archivoSubido);
+        //     formData.append("tipoArchivo", document.getElementById("TipoArchivo").value);
+        //     formData.append("descripcion", document.getElementById("Descripcion").value);
+        //     formData.append("idExpediente", document.getElementById("IdExpediente").value);
+        //     formData.append("origen", "@origenArchivo");
+
+        //     const vurl = '@Url.Action("GrabarArchivoExpediente", "Archivo")';
+
+        //     fetch(vurl, {
+        //         method: "POST",
+        //         body: formData
+        //     }).then(response => {
+        //         // Detectar redirección al login por expiración de sesión
+        //         if (response.redirected) {
+        //             window.location.href = response.url; // Redirige manualmente
+        //             return;
+        //         }
+
+        //         if (!response.ok) throw new Error("Error al subir archivo");
+        //         return response.json();
+        //     }).then(data => {
+
+        //         if (!data) return; // Si fue redirigido, salimos y no ejecutamos más
+
+        //         if (data.status == "S") {
+        //             toastr.success("Archivo guardado correctamente");
+
+        //             //location.reload();
+        //             $('#AgregarArchivosModal').modal('hide');
+        //             f_listar_archivos();
+
+        //         }
+        //         else {
+        //             f_alert(data.status, "", data.message);
+        //         }
+
+        //     }).catch(error => {
+        //         console.log(error);
+        //         alert(error.message);
+        //     });
+        // });
+
+        //----------------
+        // document.getElementById("TipoArchivo").addEventListener("change", function () {
+        //     const selectSede = this;
+        //     const errorMsg = this.nextElementSibling;
+
+        //     if (selectSede.value === "") {
+        //         selectSede.classList.add("is-invalid");
+        //         errorMsg.style.display = "block"; // Muestra el mensaje
+        //     } else {
+        //         selectSede.classList.remove("is-invalid");
+        //         errorMsg.style.display = "none"; // Oculta el mensaje
+        //     }
+        // });
+
+        //----------------
+        $('#AgregarArchivosModal').on('hidden.bs.modal', function () {
+            $('#uploadForm')[0].reset();
+            myDropzone.removeAllFiles(true);
+        });
+
+
+        $('#SeleccionarMotivoModal').on('hidden.bs.modal', function () {
+            document.getElementById("txtBuscarMotivo").value = "";
+            document.getElementById("hdnTipoSeleccion").value = "1";
+            document.getElementById("hdnGuidRegistroMotivo").value = "";
+
+            $('#txtBuscarMotivo').trigger('keyup');
+        });
+
+        $('#SeleccionarMotivoModal').on('shown.bs.modal', function () {
+            $('#txtBuscarMotivo').focus();
+        });
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Acciones de botones
+            const btnEnviarSede = document.getElementById('btnEnviarSede');
+
+            if (btnEnviarSede) {
+                btnEnviarSede.addEventListener('click', function () {
+                    f_enviar_sede_modal();
+                });
+            }
+        });
+
+        // document.addEventListener('DOMContentLoaded', function () {
+
+        //     var app_response = document.getElementById('app-response').value;
+        //     var app_message = document.getElementById('app-message').value;
+
+        //     if (app_response == "S") {
+        //         toastr.success(app_message);
+        //     }
+        //     else if (app_response == "E" || app_response == "W") {
+        //         f_alert(app_response, "", app_message);
+        //     }
+
+        //     //Validaciones
+        //     document.getElementById("CanalRecepcion").addEventListener("change", function () {
+        //         const selectControl = this;
+        //         if (selectControl.value === "") {
+        //             selectControl.classList.add("is-invalid");
+        //         } else {
+        //             selectControl.classList.remove("is-invalid");
+        //         }
+        //     });
+
+        //     document.getElementById("FechaDevolucion").addEventListener("change", function () {
+        //         const selectControl = this;
+        //         if (selectControl.value === "") {
+        //             selectControl.classList.add("is-invalid");
+        //         } else {
+        //             selectControl.classList.remove("is-invalid");
+        //         }
+        //     });
+
+        //     document.getElementById("EsRemitidoCobranza").addEventListener("change", function () {
+        //         const selectControl = this;
+        //         if (selectControl.value === "") {
+        //             selectControl.classList.add("is-invalid");
+        //         } else {
+        //             selectControl.classList.remove("is-invalid");
+        //         }
+        //     });
+
+        //     document.getElementById("TipoArchivo").addEventListener("change", function () {
+        //         const selectControl = this;
+        //         if (selectControl.value === "") {
+        //             selectControl.classList.add("is-invalid");
+        //         } else {
+        //             selectControl.classList.remove("is-invalid");
+        //         }
+        //     });
+
+        //     // Escuchar clicks en un elemento padre existente (como document o el contenedor)
+        //     document.getElementById('lista-archivos').addEventListener('click', function (e) {
+        //         // Verificar si el click fue en un botón eliminar
+        //         if (e.target.closest('.eliminarArchivo')) {
+        //             e.preventDefault();
+        //             const button = e.target.closest('.eliminarArchivo');
+        //             const guid = button.dataset.id;
+
+        //             // Aquí tu lógica para eliminar
+        //             Swal.fire({
+        //                 title: "<div style='font-size: 1rem'>¿Está seguro de que desea eliminar este registro?</div>",
+        //                 html: "Esta acción no se puede deshacer. El registro será eliminado de forma permanente",
+        //                 icon: "warning",
+        //                 showCancelButton: true,
+        //                 showCloseButton: true,
+        //                 allowOutsideClick: false,
+        //                 allowEscapeKey: false,
+        //                 confirmButtonColor: "#ec6c04",
+        //                 cancelButtonColor: "#6c757d",
+        //                 confirmButtonText: "Si, Eliminar archivo!"
+        //             }).then((result) => {
+        //                 if (result.isConfirmed) {
+
+        //                     try {
+
+        //                         f_eliminar_archivo(guid);
+
+        //                     } catch (error) {
+        //                         // Error de red o parsing JSON
+        //                         console.error('Error en la petición:', error);
+        //                         toastr.error('Error al contactar al servidor');
+        //                     }
+        //                 }
+        //             });
+
+        //         }
+        //     });
+
+        //     // Escuchar clicks en un elemento padre existente (como document o el contenedor)
+        //     document.getElementById('lista-motivos').addEventListener('click', function (e) {
+
+        //         // Verificar si el click fue en un botón eliminar
+        //         if (e.target.closest('.eliminarMotivo')) {
+        //             e.preventDefault();
+        //             const button = e.target.closest('.eliminarMotivo');
+        //             const guid = button.dataset.id;
+
+        //             // Aquí tu lógica para eliminar
+        //             Swal.fire({
+        //                 title: "<div style='font-size: 1rem'>¿Está seguro de que desea eliminar este registro?</div>",
+        //                 html: "Esta acción no se puede deshacer. El registro será eliminado de forma permanente",
+        //                 icon: "warning",
+        //                 showCancelButton: true,
+        //                 showCloseButton: true,
+        //                 allowOutsideClick: false,
+        //                 allowEscapeKey: false,
+        //                 confirmButtonColor: "#ec6c04",
+        //                 cancelButtonColor: "#6c757d",
+        //                 confirmButtonText: "Si, Eliminar motivo!"
+        //             }).then((result) => {
+        //                 if (result.isConfirmed) {
+
+        //                     try {
+
+        //                         f_eliminar_motivo(guid);
+
+        //                         f_listar_motivos();
+
+        //                     } catch (error) {
+        //                         // Error de red o parsing JSON
+        //                         console.error('Error en la petición:', error);
+        //                         toastr.error('Error al contactar al servidor');
+        //                     }
+        //                 }
+        //             });
+
+        //         }
+        //         else if (e.target.closest('.cambiarMotivo')) {
+        //             e.preventDefault();
+        //             const button = e.target.closest('.cambiarMotivo');
+        //             const guid = button.dataset.id;
+        //             const motivo = button.dataset.motivo;
+        //             //SeleccionarMotivoModal
+
+        //             //
+        //             //document.getElementById("motivo-actual").style.display = "none";
+        //             document.getElementById("motivo-actual").style.display = "block";
+        //             document.getElementById("txtMotivoActual").value = "Motivo actual: " + motivo;
+        //             document.getElementById("hdnTipoSeleccion").value = "2";
+        //             document.getElementById("hdnGuidRegistroMotivo").value = guid;
+
+        //             $('#SeleccionarMotivoModal').modal('show'); // Abrir
+
+        //         }
+
+        //     });
+
+        //     // Acciones de botones
+        //     const btnEnviarSede = document.getElementById('btnEnviarSede');
+
+        //     if (btnEnviarSede) {
+        //         btnEnviarSede.addEventListener('click', function () {
+        //             f_enviar_sede_modal();
+        //         });
+        //     }
+
+
+        //     const btnGrabar = document.getElementById('btnGrabar');
+        //     if (btnGrabar) {
+        //         btnGrabar.addEventListener('click', function () {
+        //             event.preventDefault();
+        //             f_grabar();
+        //         });
+        //     }
+
+        //     const btnExtornoDevolucion = document.getElementById('btnExtornoDevolucion');
+        //     if (btnExtornoDevolucion) {
+        //         btnExtornoDevolucion.addEventListener('click', function () {
+        //             event.preventDefault();
+        //             //f_extorno_devolucion();
+        //             $('#ExtornoDevolucionModal').modal('show'); // Abrir
+        //         });
+        //     }
+
+        //     f_listar_archivos();
+
+        //     f_listar_motivos();
+
+        //     f_listar_bitacora();
+
+        //     f_listar_anotaciones();
+
+        // });
+
+        function f_grabar() {
+
+            let msgerror = [];
+            const canalRecepcion = document.getElementById("CanalRecepcion");
+            const fechaDevolucion = document.getElementById("FechaDevolucion");
+            const esRemitidoCobranza = document.getElementById("EsRemitidoCobranza");
+
+            if (canalRecepcion.value == "") {
+                canalRecepcion.classList.add("is-invalid");
+                msgerror.push("Seleccione canal de recepción");
+            }
+
+            if (fechaDevolucion.value == "") {
+                fechaDevolucion.classList.add("is-invalid");
+                msgerror.push("Seleccione fecha de devolución");
+            }
+
+            if (esRemitidoCobranza.value == "") {
+                esRemitidoCobranza.classList.add("is-invalid");
+                msgerror.push("Seleccione si es remitido por cobranza");
+            }
+
+
+            if (msgerror.length > 0) {
+                var shtml = "<div align='left'><ul>";
+
+                msgerror.forEach(function (item, index) {
+                    shtml = shtml + "<li>" + item + "</li>";
+                });
+
+                shtml = shtml + "</ul></div>";
+                f_alert("warning", "Datos requeridos", shtml);
+                return false;
+            }
+
+            f_loading();
+
+
+            document.getElementById('TipoAccion').value = "U";
+            document.getElementById('frmFactura').submit();
+
+        }
+
+        function f_enviar_sede_modal() {
+
+
+
+            $('#EnviarSedeModal').modal('show'); // Abrir
+
+        }
+
+        function f_eliminar_motivo(guid) {
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            fetch('@Url.Action("EliminarMotivo", "CorporativoDetalle")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': token
+                },
+                body: JSON.stringify(guid)
+            })
+            .then(response => {
+
+                // Detectar redirección al login por expiración de sesión
+                if (response.redirected) {
+                    window.location.href = response.url; // Redirige manualmente
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Error HTTP: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (!data) return; // Ya redirigió
+
+                if (data.status === "S") {
+                    f_listar_motivos();
+                    toastr.success("Motivo eliminado correctamente");
+                } else {
+                    f_alert(data.status, "", data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error al eliminar motivo:', error);
+                f_alert("E", "Error", error);
+            });
+        }
+
+        function f_listar_motivos() {
+
+            const id = document.getElementById("IdExpediente").value;
+            const vurl = `@Url.Action("ListarMotivos", "CorporativoDetalle")/${id}`;
+
+            //console.log("vurl",vurl);
+
+            fetch(vurl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error en la solicitud');
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('lista-motivos').innerHTML = data;
+                })
+                .catch(error => {
+                    console.error('Error al cargar motivos:', error);
+                    // Opcional: Mostrar mensaje de error al usuario
+                });
+
+        }
+
+        // DtataTable: Aquí capturas la respuesta del servidor y la imprimes
+        $('#tblMotivosModal').on('xhr.dt', function (e, settings, json, xhr) {
+            console.log("Respuesta del servidor - Motivos:", json);
+        });
+
+
+        //btnAgregarMotivoModal
+        const btnAgregarMotivoModal = document.getElementById('btnAgregarMotivoModal');
+        if (btnAgregarMotivoModal) {
+            btnAgregarMotivoModal.addEventListener('click', async function () {
+                document.getElementById("motivo-actual").style.display = "none";
+                document.getElementById("txtMotivoActual").value = "";
+                document.getElementById("hdnTipoSeleccion").value = "1";
+                ///$('#SeleccionarMotivoModal').modal('show'); // Abrir
+            });
+        }
+
+ 
+
+        function f_eliminar_archivo(guid) {
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            fetch('@Url.Action("EliminarArchivo", "Archivo")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': token
+                },
+                body: JSON.stringify(guid)
+            })
+            .then(response => {
+                // Detectar redirección al login por expiración de sesión
+                if (response.redirected) {
+                    window.location.href = response.url; // Redirige manualmente
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error(`Error HTTP: ${response.status}`);
+                }
+                return response.json();
+                })
+            .then(data => {
+                if (!data) return; // Ya redirigió
+
+                if (data.status === "S") {
+                    f_listar_archivos();
+                    toastr.success("Archivo eliminado correctamente");
+                } else {
+                    f_alert(data.status, "", data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error al cargar archivos:', error);
+                f_alert("E", "Error", error);
+            });
+        }
+
+        function f_listar_archivos() {
+            const origen = "@origenArchivo";
+            const id = document.getElementById("IdExpediente").value;
+            const vurl = `@Url.Action("ListarArchivos", "Archivo")/${id}?origen=${origen}`;
+
+            fetch(vurl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error en la solicitud');
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('lista-archivos').innerHTML = data;
+                })
+                .catch(error => {
+                    console.error('Error al cargar archivos:', error);
+                    // Opcional: Mostrar mensaje de error al usuario
+                });
+        }
+
+        function f_listar_bitacora() {
+
+            const id = document.getElementById("IdExpediente").value;
+            const vurl = `@Url.Action("ListarBitacora", "Comun")/${id}`;
+
+            fetch(vurl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error en la solicitud ListarBitacora');
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('lista-bitacora').innerHTML = data;
+                })
+                .catch(error => {
+                    console.error('Error al listar bitacora:', error);
+                    // Opcional: Mostrar mensaje de error al usuario
+                });
+        }
+
+        //--
+        function f_listar_anotaciones() {
+
+             const id = document.getElementById("IdExpediente").value;
+             const vurl = `@Url.Action("ListarAnotaciones", "Comun")/${id}`;
+
+             fetch(vurl)
+                 .then(response => {
+                     if (!response.ok) {
+                         throw new Error('Error en la solicitud ListarBitacora');
+                     }
+                     return response.text();
+                 })
+                 .then(data => {
+                     document.getElementById('lista-anotaciones').innerHTML = data;
+                 })
+                 .catch(error => {
+                     console.error('Error al listar bitacora:', error);
+                 });
+        }
+
+        //---
+        $(document).ready(function () {
+
+
+            $("#btnAnular").click(async function () {
+                const confirmacion = await f_alert_question("w", "¿Estás seguro?", "Esta acción anulará el documento y no se podrá recuperar.");
+                if (confirmacion) {
+                    document.getElementById('TipoAccion').value = "D";
+                    document.getElementById('frmFactura').submit();
+                }
+            });
+
+        });
+
+        //cambiarMotivo
+
+
+    </script>
+
+}
+
+
+
+

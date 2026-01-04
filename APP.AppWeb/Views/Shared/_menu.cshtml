@@ -1,0 +1,116 @@
+﻿@using Microsoft.AspNetCore.Components.Authorization
+@using System.Security.Claims
+@using Microsoft.Extensions.Configuration
+@inject IConfiguration Configuration
+@model APP.AppWeb.Models.MenuViewModel
+
+@{
+
+    var modulos = Model.ListaOpciones.Where(x => x.CodOpcionPadre == 0).OrderBy(x => x.Orden).ToList();
+
+}
+
+<!-- Sidebar Menu -->
+<nav class="mt-2">
+
+    @foreach (var modulo in modulos)
+    {
+        var opciones = Model.ListaOpciones.Where(x => x.CodOpcionPadre == modulo.CodOpcion).OrderBy(x => x.Orden).ToList();
+
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="true">
+
+            <li class="nav-item menu-open">
+
+                <a href="#" class="nav-link">
+                    <i class="nav-icon far fa-plus-square"></i>
+                    <p class="text-xs">
+                        @modulo.Nombre
+                    </p>
+                </a>
+
+                <ul class="nav nav-treeview">
+
+                    @foreach (var opcion in opciones)
+                    {
+                        string controlador = "";
+                        string accion = "";
+
+                        if (!string.IsNullOrEmpty(opcion.Accion))
+                        {
+                            string[] parametros = opcion.Accion.Split("/");
+
+                            if (parametros.Length == 1)
+                            {
+                                controlador = parametros[0];
+                                accion = "";
+                            }
+                            else
+                            {
+                                if (parametros.Length == 2)
+                                {
+                                    controlador = parametros[0];
+                                    accion = parametros[1];
+                                }
+                                else
+                                {
+                                    controlador = "#";
+                                    accion = "";
+                                }
+
+                            }
+                        }
+
+
+                        <li class="nav-item" style="font-size:0.8rem">
+                            <a href="@Url.Action(accion, controlador)" class="nav-link" onclick="f_loading();">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>
+                                    @opcion.Nombre
+                                </p>
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+
+            </li>
+
+        </ul>
+    }
+
+</nav>
+
+<!-- /.sidebar-menu -->
+
+<div class="dropdown-divider"></div>
+
+<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+
+    <li class="nav-item" style="font-size:0.8rem">
+        <a href="@Url.Action("MisDatos", "Home")" class="nav-link menu-loading">
+            <i class="nav-icon fas fa-user"></i>
+            <p>
+                Mis Datos
+            </p>
+        </a>
+    </li>
+
+    <li class="nav-item" style="font-size:0.8rem">
+        <a href="@Url.Action("Manuales", "Home")" class="nav-link menu-loading">
+            <i class="nav-icon fas fa-book"></i>
+            <p>
+                Manuales y Videos
+            </p>
+        </a>
+    </li>
+
+    <li class="nav-item" style="font-size:0.8rem">
+        <a href="#" class="nav-link" data-toggle="modal" data-target="#logoutModal">
+            <i class="nav-icon fas fa-sign-out-alt"></i>
+            <p>
+                Salir
+            </p>
+        </a>
+    </li>
+
+</ul>
