@@ -34,35 +34,31 @@
                     {
                         string controlador = "";
                         string accion = "";
+                        string url = "#";
 
-                        if (!string.IsNullOrEmpty(opcion.Accion))
+                        if (!string.IsNullOrEmpty(opcion.Accion) && opcion.Accion != "#")
                         {
-                            string[] parametros = opcion.Accion.Split("/");
+                            // Remover la barra inicial si existe
+                            string accionLimpia = opcion.Accion.TrimStart('/');
+                            string[] parametros = accionLimpia.Split("/");
 
                             if (parametros.Length == 1)
                             {
                                 controlador = parametros[0];
                                 accion = "";
+                                url = Url.Action(accion, controlador);
                             }
-                            else
+                            else if (parametros.Length >= 2)
                             {
-                                if (parametros.Length == 2)
-                                {
-                                    controlador = parametros[0];
-                                    accion = parametros[1];
-                                }
-                                else
-                                {
-                                    controlador = "#";
-                                    accion = "";
-                                }
-
+                                controlador = parametros[0];
+                                accion = parametros[1];
+                                url = Url.Action(accion, controlador);
                             }
                         }
 
 
                         <li class="nav-item" style="font-size:0.8rem">
-                            <a href="@Url.Action(accion, controlador)" class="nav-link" onclick="f_loading();">
+                            <a href="@url" class="nav-link" onclick="f_loading();">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>
                                     @opcion.Nombre

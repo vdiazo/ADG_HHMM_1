@@ -6,6 +6,7 @@ using APP.AppInfraestruture.Configurations;
 
 using APP.AppInfrastructure.Repositories;
 using APP.AppInfrastructure.Repository;
+using APP.AppInfraestruture.Repositories.Mock;
 
 
 namespace APP.AppWeb.Models.Extensions
@@ -37,13 +38,14 @@ namespace APP.AppWeb.Models.Extensions
             services.AddScoped<IMotivoDevolucionRepository, MotivoDevolucionRepository>();
             services.AddScoped<IExpedienteBitacoraRepository, ExpedienteBitacoraRepository>();
             services.AddScoped<IExpedienteSedeRepository, ExpedienteSedeRepository>();
-            services.AddScoped<IUsuarioRepository, UsuarioRepository>();
-            services.AddScoped<IExpedienteSedeRepository, ExpedienteSedeRepository>();
+
+            // Mock repositories for security (no Oracle connection)
+            services.AddScoped<IUsuarioRepository, MockUsuarioRepository>();
+            services.AddScoped<IUsuarioAreaRepository, MockUsuarioAreaRepository>();
+
             services.AddScoped<IExpedienteAreaRepository, ExpedienteAreaRepository>();
             services.AddScoped<IExpedienteProfesionalRepository, ExpedienteProfesionalRepository>();
             services.AddScoped<IExpedienteAnotacionRepository, ExpedienteAnotacionRepository>();
-            services.AddScoped<IUsuarioAreaRepository, UsuarioAreaRepository>();
-            services.AddScoped<IUsuarioRepository, UsuarioRepository>();
             services.AddScoped<ISedeAreaRepository, SedeAreaRepository>();
             services.AddScoped<ISegMailRepository, SegMailRepository>();
             services.AddScoped<IReporteRepository, ReporteRepository>();
